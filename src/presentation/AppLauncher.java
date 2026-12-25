@@ -1,7 +1,5 @@
 package presentation;
 
-import application.LabService;
-
 public class AppLauncher {
     public static void main(String[] args) {
         String mode = "gui";
