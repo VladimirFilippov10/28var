@@ -1,4 +1,7 @@
 package domain;
+
+
+
 public class LiquidReagent extends Reagent {
     private double viscosity;
     private boolean flammable;

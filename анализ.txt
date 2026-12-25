@@ -1,0 +1,84 @@
+SOLID (пять принципов ООП)
+SRP - один класс = одна задача
+было: StreamDemo делал всё сразу (данные + аналитика + вывод)
+стало: разделили на классы
+GUIRunner.java - только интерфейс, кнопки, таблицы
+CLIRunner.java - только консоль, команды
+DataManager.java - только чтение/запись JSON
+Reagent, Experiment, Laboratory... - только данные сущностей
+OCP - открыто для расширения, закрыто для изменений
+где: GUIRunner.java, метод task9()
+код: groupingBy(r -> r.getClass().getSimpleName())
+если добавим новый тип PlasmaReagent - статистика сама его подхватит,
+код менять не надо. то же самое в task6() - работает через полиморфизм.
+LSP - наследники заменяют родителя без проблем
+где: все методы task1()-task10() работают с типом Reagent
+LiquidReagent, SolidReagent, GasReagent - все подставляются
+вместо Reagent, ничего не ломается.
+ISP - узкие интерфейсы вместо одного большого
+Searchable.java - только метод matches()
+Reportable.java - только println() и getKind()
+класс может реализовать один или оба, как надо.
+DIP - зависимость от абстракции, не от конкретики
+где: CLIRunner.java и GUIRunner.java
+код: DataManager.loadReagents() / DataManager.saveReagents()
+не важно, откуда данные - из JSON, из БД, из сети.
+если поменяем хранилище - интерфейс и логика не тронутся.
+паттерны
+Factory (Фабрика)
+где: DataManager.createObject()
+создаёт объект нужного типа при загрузке из JSON:
+если type="LiquidReagent" -> new LiquidReagent(...)
+если type="SolidReagent" -> new SolidReagent(...)
+если type="GasReagent" -> new GasReagent(...)
+Strategy (Стратегия) - неявно
+где: LiquidReagent, SolidReagent, GasReagent
+каждый тип знает своё поведение (getKind, getStorageRequirements).
+алгоритмы аналитики работают с любым типом без if/else.
+Observer (Наблюдатель)
+где: GUIRunner.java
+кнопки: btn.addActionListener(e -> runTask(name))
+таблица: model.fireTableDataChanged() -> таблица сама перерисовывается
+Layered Architecture (Слои)
+Presentation: GUIRunner, CLIRunner
+Application: task1()...task10()
+Domain: Reagent, Experiment, Laboratory, Test, Supplier, Inventory
+Infrastructure: DataManager
+верхний слой использует нижний, обратно - нельзя.
+проблемы версии 5.2 и как исправили
+проблема 1: всё в одном классе StreamDemo
+было: 200+ строк, данные+аналитика+вывод+main
+плохо: нельзя тестировать по частям, любое изменение ломает всё
+стало: 15+ классов по слоям (SRP)
+проблема 2: данные теряются при перезапуске
+было: Arrays.asList() внутри кода, только в памяти
+плохо: нельзя сохранить результат работы
+стало: DataManager + файл data/lab.json, автосохранение
+проблема 3: нет интерфейса
+было: только System.out.println()
+плохо: нельзя работать интерактивно
+стало: GUI на Swing с таблицами и формами
+проблема 4: нет CRUD
+было: данные только для чтения
+плохо: нельзя добавить/изменить/удалить
+стало: кнопки Добавить/Редактировать/Удалить в GUI,
+команды add/edit/delete в CLI
+проблема 5: прямые зависимости
+было: new ArrayList<>() прямо в логике
+плохо: нельзя поменять хранилище
+стало: DataManager как абстракция (DIP)
+проблема 6: нет валидации
+было: данные захардкожены, проверка не нужна
+плохо: пользователь может ввести мусор
+стало: проверки на пустые поля, числа, выбор в ComboBox
+проблема 7: ID вводятся руками
+было: строка "LAB1" вручную -> риск опечатки
+плохо: можно указать несуществующий ID
+стало: ComboBox со списком существующих записей
+что добавили сверх исправлений
+два режима: GUI и CLI (--cli)
+CLI с командами: help, list, add, edit, delete, save, load, exit
+автосохранение при закрытии окна GUI
+запуск двойным кликом (GUI.command, CLI.command)
+сборка в lab.jar через build.sh
+свой JSON-парсер без внешних библиотек

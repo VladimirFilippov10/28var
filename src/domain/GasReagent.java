@@ -1,4 +1,7 @@
 package domain;
+
+
+
 public class GasReagent extends Reagent {
     private double pressure;
     private String containerType;

@@ -1,6 +1,7 @@
 package domain;
-import java.time.LocalDateTime;
-import java.util.List;
+
+
+
 
 public class Experiment {
     private String experimentId;

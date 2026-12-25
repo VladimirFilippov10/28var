@@ -1,4 +1,7 @@
 package domain;
+
+
+
 public class Laboratory {
     private String laboratoryId;
     private String name;

@@ -1,33 +1,33 @@
 #!/bin/bash
 cd "$(dirname "$0")"
 
-# Очистка
+echo "🔨 Очистка..."
 rm -rf out
 rm -f lab.jar
 mkdir -p out
 
-# Компиляция
 echo "🔨 Компиляция..."
-javac -d out *.java
+find src -name "*.java" > sources.txt
+javac -d out @sources.txt
 
 if [ $? -ne 0 ]; then
     echo "❌ Ошибка компиляции"
+    rm -f sources.txt
     exit 1
 fi
 
 echo "✅ Компиляция успешна"
 
-# Создание манифеста
-echo "Main-Class: Main" > manifest.txt
-echo "Class-Path: ." >> manifest.txt
+echo "📦 Создание манифеста..."
+echo "Main-Class: presentation.AppLauncher" > manifest.txt
 
-# Упаковка в JAR
-echo "📦 Создание lab.jar..."
+echo "📦 Упаковка в JAR..."
 jar cfm lab.jar manifest.txt -C out .
 
-# Очистка временных файлов
-rm -f manifest.txt
+rm -f manifest.txt sources.txt
+
+xattr -d com.apple.quarantine lab.jar 2>/dev/null
 
 echo "✅ Готово! Файл: lab.jar"
-echo ""
-echo "Запуск: java -jar lab.jar"
+echo "Запуск GUI: java -jar lab.jar"
+echo "Запуск CLI: java -jar lab.jar --cli"

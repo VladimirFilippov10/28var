@@ -1,6 +1,4 @@
-package presentation;
 
-import domain.*;
 import java.util.*;
 
 public class Main {

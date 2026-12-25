@@ -1,4 +1,7 @@
 package domain;
+
+
+
 public abstract class Reagent implements Searchable, Reportable, Cloneable {
     private String reagentId;
     private String name;

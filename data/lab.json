@@ -1,0 +1,39 @@
+{
+  "reagents": [
+  {"id":"L001","name":"Этанол","quantity":500.0,"unit":"мл","expirationDate":"2026-12-01","storageLocation":"Шкаф №1","type":"LiquidReagent","viscosity":1.2,"flammable":true},
+  {"id":"L002","name":"Ацетон","quantity":8.0,"unit":"мл","expirationDate":"2026-12-10","storageLocation":"Шкаф №1","type":"LiquidReagent","viscosity":0.3,"flammable":true},
+  {"id":"S001","name":"Хлорид натрия","quantity":1000.0,"unit":"г","expirationDate":"2028-06-15","storageLocation":"Шкаф №2","type":"SolidReagent","granularity":"порошок","hazardClass":"3"},
+  {"id":"S002","name":"Сульфат меди","quantity":5.0,"unit":"г","expirationDate":"2027-01-20","storageLocation":"Шкаф №3","type":"SolidReagent","granularity":"кристалл","hazardClass":"4"},
+  {"id":"G001","name":"Кислород","quantity":10.0,"unit":"л","expirationDate":"2027-03-20","storageLocation":"Газовая","type":"GasReagent","pressure":150.0,"containerType":"баллон"}
+]
+  "experiments": [
+  {"id":"E1","name":"Синтез этанола","laboratoryId":"LAB1","startDate":"2026-10-21 10:08:15","endDate":"2026-11-21 10:08:15","status":"COMPLETED","usedReagentIds":["L001","S001"]},
+  {"id":"E2","name":"Окисление ацетона","laboratoryId":"LAB1","startDate":"2026-11-21 10:08:15","endDate":"2026-12-16 10:08:15","status":"COMPLETED","usedReagentIds":["L002","G001"]},
+  {"id":"E3","name":"Получение медного купороса","laboratoryId":"LAB2","startDate":"2026-12-11 10:08:15","endDate":null,"status":"IN_PROGRESS","usedReagentIds":["S002","L001"]},
+  {"id":"E4","name":"Отменённый тест","laboratoryId":"LAB2","startDate":"2026-12-18 10:08:15","endDate":null,"status":"CANCELLED","usedReagentIds":["G001"]}
+]
+  "laboratories": [
+  {"id":"LAB1","name":"Лаборатория органической химии","location":"Москва","manager":"Иванов И.И.","email":"org@lab.ru"},
+  {"id":"LAB2","name":"Лаборатория неорганики","location":"Питер","manager":"Петров П.П.","email":"inorg@lab.ru"},
+  {"id":"LAB3","name":"Лаборатория газов","location":"Казань","manager":"Сидоров С.С.","email":"gas@lab.ru"}
+]
+  "tests": [
+  {"id":"T1","experimentId":"E1","reagentId":"L001","quantityUsed":120.5,"result":"positive"},
+  {"id":"T2","experimentId":"E1","reagentId":"S001","quantityUsed":50.0,"result":"positive"},
+  {"id":"T3","experimentId":"E2","reagentId":"L002","quantityUsed":30.0,"result":"negative"},
+  {"id":"T4","experimentId":"E2","reagentId":"G001","quantityUsed":5.0,"result":"positive"},
+  {"id":"T5","experimentId":"E3","reagentId":"S002","quantityUsed":2.5,"result":"in_progress"}
+]
+  "suppliers": [
+  {"id":"SUP1","name":"ХимСнаб","contactPerson":"Алексеев А.","phone":"+7111","email":"a@ximsnab.ru"},
+  {"id":"SUP2","name":"РеактивТорг","contactPerson":"Борисов Б.","phone":"+7222","email":"b@reaktiv.ru"}
+]
+  "inventories": [
+  {"id":"I1","supplierId":"SUP1","reagentId":"L001","quantity":1000.0,"unitPrice":15.0,"restockDate":"2026-11-11 10:08:15"},
+  {"id":"I2","supplierId":"SUP1","reagentId":"L001","quantity":500.0,"unitPrice":15.5,"restockDate":"2026-12-01 10:08:15"},
+  {"id":"I3","supplierId":"SUP2","reagentId":"S001","quantity":2000.0,"unitPrice":5.0,"restockDate":"2026-11-21 10:08:15"},
+  {"id":"I4","supplierId":"SUP2","reagentId":"S002","quantity":50.0,"unitPrice":80.0,"restockDate":"2026-12-11 10:08:15"},
+  {"id":"I5","supplierId":"SUP1","reagentId":"G001","quantity":20.0,"unitPrice":200.0,"restockDate":"2026-12-16 10:08:15"},
+  {"id":"I6","supplierId":"SUP1","reagentId":"S001","quantity":100.0,"unitPrice":10.0,"restockDate":"2026-12-21 10:08:32"}
+]
+}

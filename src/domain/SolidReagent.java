@@ -1,4 +1,7 @@
 package domain;
+
+
+
 public class SolidReagent extends Reagent {
     private String granularity;
     private String hazardClass;
